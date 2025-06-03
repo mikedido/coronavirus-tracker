@@ -8,3 +8,5 @@ app/services/__pycache__/
 app/__init__.pyc
 app/routes/__init__.py
 app/routes/api/__pycache__/
+
+.venv/
