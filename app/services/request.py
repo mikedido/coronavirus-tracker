@@ -15,7 +15,8 @@ class Request:
     Class Request to JHU CSV files
     """
     def __init__(self):
-        self.date = (datetime.now() - timedelta(days=1)).strftime('%m-%d-%Y')
+        # self.date = (datetime.now() - timedelta(days=1)).strftime('%m-%d-%Y')
+        self.date = "03-09-2023"
 
     def get_data_time_series(self, category):
         """
@@ -44,3 +45,22 @@ class Request:
         text = request.text
 
         return list(csv.DictReader(text.splitlines()))
+
+import pandas as pd
+
+class Data:
+
+    def __init__(self):
+        self.date = "03-09-2023"
+
+
+    def get_data_time_series(self, category: str):
+        return pd.read_csv(DATA_TIME_SERIES_BASE_URL + f"time_series_covid19_{category.lower()}_global.csv")
+    
+
+    def get_data_info_country(self):
+        return pd.read_csv(INFO_COUNTRY_URL)
+    
+
+    def get_data_daily_reports(self):
+        return pd.read_csv(DATA_DAILY_REPORTS_BASE_URL + self.date + '.csv')
