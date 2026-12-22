@@ -3,9 +3,9 @@
 
 # COVID-19 stats
 
-![python](https://img.shields.io/badge/v3.7-Python3-green)
-![flask](https://img.shields.io/badge/v1.1-flask-green)
-![jinja](https://img.shields.io/badge/v2.10.3-jinja-green)
+![python](https://img.shields.io/badge/v3.12-Python3-green)
+![flask](https://img.shields.io/badge/v3.1-flask-green)
+![uv](https://img.shields.io/badge/uv-package%20manager-green)
 ![javascirpt](https://img.shields.io/badge/v1.5-javascript-yellow)
 ![d3js](https://img.shields.io/badge/v5-d3js-yellow)
 ![spinner](https://img.shields.io/badge/v2-spinner-yellow)
@@ -47,22 +47,37 @@ The app is available by clicking on the following link : https://corona-stats-wo
    * __Recovered Histogramme__ the number of recovered by day and by country 
 
 ## How to Use
+#### Prerequisites
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/):
+```
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+uv reads the Python version from `.python-version` (3.12.7) and installs it if needed.
+
 #### Build from source code
 ```
 1. Clone/Download the repo.
-2. Install the requiremenet : `make install`
-2. Execute & run! : `make run`
-3. Visit your browser : http://localhost:5000
-4. Enjoy ;)
-```
-#### Runing tests
-```
-make test
+2. Install the dependencies : `uv sync`
+3. Execute & run! : `uv run run.py`
+4. Visit your browser : http://localhost:5000
+5. Enjoy ;)
 ```
 
-#### Runing linter
+#### Managing dependencies
 ```
-make lint
+uv add <package>       # add a dependency
+uv remove <package>    # remove a dependency
+uv lock --upgrade      # upgrade all dependencies
+```
+
+#### Running tests
+```
+uv run pytest
+```
+
+#### Running linter
+```
+uv run --with flake8 flake8 app --ignore=E501,E703,F401,E402
 ```
 
 ## TODO

@@ -32,13 +32,10 @@ def get_all_data_by_category(category):
         latest = list(history.values())[-1];
         # Normalize the item and append to locations.
         locations.append({
-            # General info.
             'country': country,
             'country_code': countrycodes.country_code(country),
             'province': item['Province/State'],
-            # History.
             'history': history,
-            # Latest statistic.
             'total': int(latest or 0),
         })
 
